@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import ActionSheetProvider from '@/components/action-sheet/action-sheet-provider.vue'
 import FgTabbar from '@/tabbar/index.vue'
 import { isPageTabbar } from './tabbar/store'
 import { currRoute } from './utils'
@@ -28,14 +29,16 @@ defineExpose({
 </script>
 
 <template>
-  <view>
-    <!-- 这个先隐藏了，知道这样用就行 -->
-    <view class="hidden text-center">
-      {{ helloKuRoot }}，这里可以配置全局的东西
+  <ActionSheetProvider>
+    <view>
+      <!-- 这个先隐藏了，知道这样用就行 -->
+      <view class="hidden text-center">
+        {{ helloKuRoot }}，这里可以配置全局的东西
+      </view>
+
+      <KuRootView />
+
+      <FgTabbar v-if="isCurrentPageTabbar" />
     </view>
-
-    <KuRootView />
-
-    <FgTabbar v-if="isCurrentPageTabbar" />
-  </view>
+  </ActionSheetProvider>
 </template>

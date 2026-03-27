@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+import { showActionSheet } from '@/components/action-sheet/action-sheet-observer'
+import ActionSheet from '@/components/action-sheet/index.vue'
+
 defineOptions({
   name: 'Home',
 })
@@ -11,7 +14,12 @@ definePage({
     navigationBarTitleText: '首页',
   },
 })
-
+const actions = [
+  { name: '选项一', key: '1' },
+  { name: '选项二', key: '2' },
+  { name: '选项三', key: '3' },
+]
+const show = ref(false)
 const description = ref(
   'unibest 是一个集成了多种工具和技术的 uniapp 开发模板，由 uniapp + Vue3 + Ts + Vite5 + UnoCss + VSCode 构建，模板具有代码提示、自动格式化、统一配置、代码片段等功能，并内置了许多常用的基本组件和基本功能，让你编写 uniapp 拥有 best 体验。',
 )
@@ -20,6 +28,28 @@ console.log('index/index 首页打印了')
 onLoad(() => {
   console.log('测试 uni API 自动引入: onLoad')
 })
+
+function onSelect(item) {
+  console.log('选中了', item)
+  show.value = false
+}
+
+async function testActionSheet() {
+  try {
+    const item = await showActionSheet({
+      actions: [
+        { name: '选项一', key: '1' },
+        { name: '选项二', key: '2' },
+        { name: '选项三', key: '3' },
+      ],
+      cancelText: '取消',
+    })
+    console.log(item, 'item')
+  }
+  catch (error) {
+
+  }
+}
 </script>
 
 <template>
@@ -37,17 +67,10 @@ onLoad(() => {
     <view class="m-auto mb-2 max-w-100 text-justify indent text-4">
       {{ description }}
     </view>
-    <view class="mt-4 text-center">
+    <view class="mt-4 text-center" @click="testActionSheet">
       作者：
-      <text class="text-green-500">
-        菲鸽
-      </text>
     </view>
-    <view class="mt-4 text-center">
-      官网地址：
-      <text class="text-green-500">
-        https://unibest.tech
-      </text>
-    </view>
+
+    <ActionSheet v-model:show="show" :actions="actions" @select="onSelect" />
   </view>
 </template>
