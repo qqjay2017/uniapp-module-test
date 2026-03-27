@@ -1,6 +1,8 @@
 <script lang="ts" setup>
+import type { BarcodeItem } from '@/components/barcode-edit/types'
 import { showActionSheet } from '@/components/action-sheet/action-sheet-observer'
 import ActionSheet from '@/components/action-sheet/index.vue'
+import BarcodeEdit from '@/components/barcode-edit/index.vue'
 
 defineOptions({
   name: 'Home',
@@ -14,6 +16,12 @@ definePage({
     navigationBarTitleText: '首页',
   },
 })
+const barcodes = ref<BarcodeItem[]>([
+  {
+    barcode: '123',
+    imgUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png?undefined',
+  },
+])
 const actions = [
   { name: '选项一', key: '1' },
   { name: '选项二', key: '2' },
@@ -72,5 +80,6 @@ async function testActionSheet() {
     </view>
 
     <ActionSheet v-model:show="show" :actions="actions" @select="onSelect" />
+    <BarcodeEdit v-model:model-value="barcodes" />
   </view>
 </template>
