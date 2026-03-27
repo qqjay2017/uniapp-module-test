@@ -31,6 +31,7 @@ const {
   handleOcr,
   handleUploadImage,
   handleCopy,
+  handleMoreAction,
 } = useBarcodeEdit(modelValue, emit, maxRows)
 </script>
 
@@ -56,14 +57,14 @@ const {
             class="barcode-edit__img-delete"
             @tap="removeImage(index)"
           >
-            <text class="barcode-edit__icon-text">✕</text>
+            <view class="i-carbon-close text-xs text-white" />
           </view>
         </view>
 
         <!-- 没图片：上传按钮 -->
         <view v-else class="barcode-edit__img-placeholder">
           <view v-if="!disabled" class="barcode-edit__img-action" @tap="handleUploadImage(index)">
-            <text class="barcode-edit__icon-text text-xl">⇧</text>
+            <view class="i-carbon-upload text-lg text-gray-400" />
             <text class="barcode-edit__action-label">上传</text>
           </view>
           <text v-else class="text-xs text-gray-400">暂无图片</text>
@@ -83,11 +84,11 @@ const {
         <view class="barcode-edit__input-icon-divider" />
         <!-- 非禁用：OCR图标 -->
         <view v-if="!disabled" class="barcode-edit__input-icon" @tap="handleOcr(index)">
-          <text class="text-lg text-gray-500">⊙</text>
+          <view class="i-carbon-scan text-lg text-gray-500" />
         </view>
         <!-- 禁用：Copy图标 -->
         <view v-else class="barcode-edit__input-icon" @tap="handleCopy(index)">
-          <text class="text-lg text-gray-500">⧉</text>
+          <view class="i-carbon-copy text-lg text-gray-500" />
         </view>
       </view>
 
@@ -97,7 +98,14 @@ const {
         class="barcode-edit__row-delete"
         @tap="removeRow(index)"
       >
-        <text class="text-lg text-red-400">✕</text>
+        <view class="i-carbon-trash-can text-lg text-red-400" />
+      </view>
+      <view
+        v-if="disabled"
+        class="barcode-edit__row-moreaction"
+        @tap="handleMoreAction(index)"
+      >
+        <view class="i-carbon-overflow-menu-vertical text-lg text-gray-500" />
       </view>
     </view>
 
@@ -107,7 +115,7 @@ const {
       class="barcode-edit__add-btn"
       @tap="addRow"
     >
-      <text class="mr-1 text-lg">+</text>
+      <view class="i-carbon-add mr-1 text-lg" />
       <text>添加条码</text>
     </view>
   </view>
@@ -115,6 +123,7 @@ const {
 
 <style lang="scss" scoped>
 .barcode-edit {
+  --row-height: 90rpx;
   width: 100%;
 
   &__row {
@@ -127,8 +136,8 @@ const {
 
   &__img-area {
     flex-shrink: 0;
-    width: 72rpx;
-    height: 72rpx;
+    width: var(--row-height);
+    height: var(--row-height);
   }
 
   &__img-wrapper {
@@ -148,8 +157,8 @@ const {
     position: absolute;
     top: 0;
     right: 0;
-    width: 40rpx;
-    height: 40rpx;
+    width: 28rpx;
+    height: 28rpx;
     background: rgba(0, 0, 0, 0.5);
     display: flex;
     align-items: center;
@@ -200,7 +209,7 @@ const {
     align-items: center;
     border: 2rpx solid #e0e0e0;
     border-radius: 8rpx;
-    height: 72rpx;
+    height: var(--row-height);
     overflow: hidden;
   }
 
@@ -222,7 +231,7 @@ const {
 
   &__input-icon {
     flex-shrink: 0;
-    width: 72rpx;
+    width: var(--row-height);
     height: 100%;
     display: flex;
     align-items: center;
@@ -230,6 +239,15 @@ const {
   }
 
   &__row-delete {
+    flex-shrink: 0;
+    width: 56rpx;
+    height: 56rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__row-moreaction {
     flex-shrink: 0;
     width: 56rpx;
     height: 56rpx;

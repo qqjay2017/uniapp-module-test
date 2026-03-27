@@ -80,6 +80,6 @@ async function testActionSheet() {
     </view>
 
     <ActionSheet v-model:show="show" :actions="actions" @select="onSelect" />
-    <BarcodeEdit v-model:model-value="barcodes" />
+    <BarcodeEdit v-model:model-value="barcodes" disabled />
   </view>
 </template>

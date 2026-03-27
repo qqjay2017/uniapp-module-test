@@ -56,6 +56,11 @@ export function useBarcodeEdit(
     console.log('Copy triggered for row', index)
   }
 
+  function handleMoreAction(index: number) {
+    // TODO: 更多操作逻辑
+    console.log('More action triggered for row', index)
+  }
+
   return {
     list,
     canAddRow,
@@ -67,5 +72,6 @@ export function useBarcodeEdit(
     handleOcr,
     handleUploadImage,
     handleCopy,
+    handleMoreAction,
   }
 }
